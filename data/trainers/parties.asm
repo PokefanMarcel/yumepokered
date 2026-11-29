@@ -25,7 +25,6 @@ TrainerDataPointers:
 	dw BlackbeltData
 	dw Rival1Data
 	dw ProfOakData
-	dw ChiefData
 	dw ScientistData
 	dw GiovanniData
 	dw RocketData
@@ -534,9 +533,6 @@ BlackbeltData:
 ; Route 19
 	db 30, MACHOP, PRIMEAPE, 0
 	db 30, MANKEY, MACHOKE, 0
-
-ChiefData:
-; none
 
 ScientistData:
 ; Unused

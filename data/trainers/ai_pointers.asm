@@ -30,7 +30,6 @@ TrainerAIPointers:
 	dbw 1, BlackbeltAI    ; BLACKBELT  ; 13% chance of XAttack, was 2
 	dbw 3, GenericAI      ; RIVAL1
 	dbw 1, Rival3AI       ; PROF_OAK   ; marcelnote - was 3, GenericAI
-	dbw 1, GenericAI      ; CHIEF
 	dbw 3, GenericAI      ; SCIENTIST
 	dbw 1, GiovanniAI     ; GIOVANNI  ; 25% chance of GuardSpec and 13% chance of XSpecial
 	dbw 3, GenericAI      ; ROCKET

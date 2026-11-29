@@ -1424,7 +1424,6 @@ BirdKeeperPic::    INCBIN "gfx/trainers/birdkeeper.2bpp"
 BlackbeltPic::     INCBIN "gfx/trainers/blackbelt.2bpp"
 Rival1Pic::        INCBIN "gfx/trainers/rival1.2bpp"
 ProfOakPic::       INCBIN "gfx/trainers/prof.oak.2bpp"
-ChiefPic::
 ScientistPic::     INCBIN "gfx/trainers/scientist.2bpp"
 GiovanniPic::      INCBIN "gfx/trainers/giovanni.2bpp"
 RocketPic::        INCBIN "gfx/trainers/rocket.2bpp"

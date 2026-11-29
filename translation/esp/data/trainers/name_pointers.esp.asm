@@ -28,7 +28,6 @@ TrainerNamePointers:
 	dw .BlackbeltName
 	dw wTrainerName
 	dw .ProfOakName ; marcelnote - could this be replaced by wTrainerName?
-	dw .ChiefName
 	dw .ScientistName
 	dw wTrainerName
 	dw .RocketName
@@ -70,7 +69,6 @@ TrainerNamePointers:
 .JugglerName:       db "MALABARISTA@@"
 .BlackbeltName:     db "KARATEKA@@"
 .ProfOakName:       db "PROF. OAK@@"
-.ChiefName:         db "CHIEF@@"
 .ScientistName:     db "CIENTÍFICO@@"
 .RocketName:        db "ROCKET@@"
 .CooltrainerMName:  db "ENTREN.GUAY♂@@"

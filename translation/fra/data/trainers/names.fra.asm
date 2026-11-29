@@ -25,7 +25,6 @@ TrainerNames::
 	li "KARATEKA"
 	li "RIVAL1"
 	li "PROF. CHEN"
-	li "CHIEF"
 	li "SCIENTIFIQUE"
 	li "GIOVANNI"
 	li "ROCKET"

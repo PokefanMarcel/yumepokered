@@ -28,42 +28,41 @@ ENDM
 	trainer_const BURGLAR        ; $0B
 	trainer_const ENGINEER       ; $0C
 	;trainer_const UNUSED_JUGGLER ; $0D ; marcelnote - removed
-	trainer_const FISHER         ; $0E
-	trainer_const SWIMMER        ; $0F
-	trainer_const CUE_BALL       ; $10
-	trainer_const GAMBLER        ; $11
-	trainer_const BEAUTY         ; $12
-	trainer_const PSYCHIC_TR     ; $13
-	trainer_const ROCKER         ; $14
-	trainer_const JUGGLER        ; $15
-	trainer_const TAMER          ; $16
-	trainer_const BIRD_KEEPER    ; $17
-	trainer_const BLACKBELT      ; $18
-	trainer_const RIVAL1         ; $19
-	trainer_const PROF_OAK       ; $1A
-	trainer_const CHIEF          ; $1B
-	trainer_const SCIENTIST      ; $1C
-	trainer_const GIOVANNI       ; $1D
-	trainer_const ROCKET         ; $1E
-	trainer_const COOLTRAINER_M  ; $1F
-	trainer_const COOLTRAINER_F  ; $20
-	trainer_const BRUNO          ; $21
-	trainer_const BROCK          ; $22
-	trainer_const MISTY          ; $23
-	trainer_const LT_SURGE       ; $24
-	trainer_const ERIKA          ; $25
-	trainer_const KOGA           ; $26
-	trainer_const BLAINE         ; $27
-	trainer_const SABRINA        ; $28
-	trainer_const GENTLEMAN      ; $29
-	trainer_const RIVAL2         ; $2A
-	trainer_const RIVAL3         ; $2B
-	trainer_const LORELEI        ; $2C
-	trainer_const CHANNELER      ; $2D
-	trainer_const AGATHA         ; $2E
-	trainer_const LANCE          ; $2F
-	trainer_const YELLOW         ; $30 ; marcelnote - new trainer class
-	trainer_const WILL           ; $30 ; marcelnote - new trainer class
+	trainer_const FISHER         ; $0D
+	trainer_const SWIMMER        ; $0E
+	trainer_const CUE_BALL       ; $0F
+	trainer_const GAMBLER        ; $10
+	trainer_const BEAUTY         ; $11
+	trainer_const PSYCHIC_TR     ; $12
+	trainer_const ROCKER         ; $13
+	trainer_const JUGGLER        ; $14
+	trainer_const TAMER          ; $15
+	trainer_const BIRD_KEEPER    ; $16
+	trainer_const BLACKBELT      ; $17
+	trainer_const RIVAL1         ; $18
+	trainer_const PROF_OAK       ; $19
+	trainer_const SCIENTIST      ; $1A
+	trainer_const GIOVANNI       ; $1B
+	trainer_const ROCKET         ; $1C
+	trainer_const COOLTRAINER_M  ; $1D
+	trainer_const COOLTRAINER_F  ; $1E
+	trainer_const BRUNO          ; $1F
+	trainer_const BROCK          ; $20
+	trainer_const MISTY          ; $21
+	trainer_const LT_SURGE       ; $22
+	trainer_const ERIKA          ; $23
+	trainer_const KOGA           ; $24
+	trainer_const BLAINE         ; $25
+	trainer_const SABRINA        ; $26
+	trainer_const GENTLEMAN      ; $27
+	trainer_const RIVAL2         ; $28
+	trainer_const RIVAL3         ; $29
+	trainer_const LORELEI        ; $2A
+	trainer_const CHANNELER      ; $2B
+	trainer_const AGATHA         ; $2C
+	trainer_const LANCE          ; $2D
+	trainer_const YELLOW         ; $2E ; marcelnote - new trainer class
+	trainer_const WILL           ; $2F ; marcelnote - new trainer class
 	trainer_const RED            ; $30 ; marcelnote - new trainer class
-	trainer_const GREEN          ; $30 ; marcelnote - new trainer class
+	trainer_const GREEN          ; $31 ; marcelnote - new trainer class
 DEF NUM_TRAINERS EQU const_value - 1

@@ -36,7 +36,6 @@ TrainerClassMoveChoiceModifications: ; marcelnote - modified for new trainer AI
 	move_choices 1, 3       ; BLACKBELT
 	move_choices 1          ; RIVAL1
 	move_choices 1, 3, 4    ; PROF_OAK
-	move_choices 1, 2       ; CHIEF
 	move_choices 1, 2, 3    ; SCIENTIST
 	move_choices 1, 3, 4    ; GIOVANNI
 	move_choices 1          ; ROCKET

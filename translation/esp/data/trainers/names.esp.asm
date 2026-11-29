@@ -25,7 +25,6 @@ TrainerNames::
 	li "KARATEKA"
 	li "RIVAL1"
 	li "PROF.OAK"
-	li "CHIEF"
 	li "CIENTÍFICO"
 	li "GIOVANNI"
 	li "ROCKET"

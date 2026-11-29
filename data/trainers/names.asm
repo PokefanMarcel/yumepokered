@@ -25,7 +25,6 @@ TrainerNames::
 	li "BLACKBELT"
 	li "RIVAL1"
 	li "PROF.OAK"
-	li "CHIEF"
 	li "SCIENTIST"
 	li "GIOVANNI"
 	li "ROCKET"

@@ -9,7 +9,6 @@ EvilTrainerList::
 	db OPP_GAMBLER
 	db OPP_ROCKER
 	db OPP_JUGGLER
-	db OPP_CHIEF
 	db OPP_SCIENTIST
 	db OPP_GIOVANNI
 	db OPP_ROCKET
