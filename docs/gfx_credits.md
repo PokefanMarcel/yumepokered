@@ -11,7 +11,7 @@
 - The CRYSTAL backsprite for the male character is from Madame Frog/Hatuntun.
 - The CRYSTAL Old Man backsprite was made by [SteppoBlazer](https://www.deviantart.com/steppoblazer) and recovered from [Shinpokered](https://github.com/jojobear13/shinpokered/blob/master/pic/swtrainerback/oldman.png).
 - Yellow's sprites are adapted by me from [LouLilie's](https://www.deviantart.com/loulilie/art/PokemonSpecial-Sprites-Yellow-302559354).
-- Pokémon CRYSTAL sprites are a mix of original sprites from Gold/Silver, and reworked sprites from [Polished Crystal](https://github.com/Rangi42/polishedcrystal).
+- Pokémon CRYSTAL sprites are a mix of original sprites from Gold/Silver/Crystal, and reworked sprites by SourApple, Rangi and ShadowOne333 recovered from [Polished Crystal](https://github.com/Rangi42/polishedcrystal). See the [Crystal sprites sheet](/docs/crystal_mon_canvas.png) for detailed attribution.
 - The CRYSTAL Lavender Tower Ghost sprite is from [RacieBeep](https://www.deviantart.com/racieb).
 - Some Pokémon BLUE backsprites have been reworked by me, sometimes with inspiration from [SkidMarc25's work](https://www.deviantart.com/skidmarc25/art/Pokemon-Red-Blue-Green-Yellow-Back-Sprite-Touchups-977256591).
 - Pokémon BLUE backsprites for Horsea, Weedle, Zubat, Golbat by NunWinter.
