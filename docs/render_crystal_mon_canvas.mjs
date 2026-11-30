@@ -1566,7 +1566,7 @@ export const roster = [
     front: {
       path: "gfx/pokemon/front_gsc/chansey.png",
       credit: "SourApple*",
-      provenance: "[Polished Crystal, frame 0](https://github.com/Rangi42/polishedcrystal/blob/c68502193b3a67e9cc10a6e399fa1e3c9d813d09/gfx/pokemon/chansey/front.png) · [SourApple](https://github.com/Rangi42/polishedcrystal/pull/733) · Custom edit by **PokefanMarcel** to fit Yume’s smaller sprite box",
+      provenance: "[Polished Crystal, frame 0](https://github.com/Rangi42/polishedcrystal/blob/c68502193b3a67e9cc10a6e399fa1e3c9d813d09/gfx/pokemon/chansey/front.png) · [SourApple](https://github.com/Rangi42/polishedcrystal/pull/733) · Custom edit by **PokéfanMarcel** to fit Yume’s smaller sprite box",
     },
   },
   {
@@ -2067,7 +2067,7 @@ export const roster = [
 
 const originalGames = new Set(['GSC', 'Gold', 'Silver', 'Crystal', 'Gold/Silver']);
 
-function readFont(root) {
+export function readFont(root) {
   const sheet = readPng(join(root, 'gfx/font/font.png'));
   const up = readPng(join(root, 'gfx/town_map/up_arrow.png'));
   const charmap = readFileSync(join(root, 'constants/charmap.asm'), 'utf8')
@@ -2099,6 +2099,13 @@ function readFont(root) {
     const startY = Math.floor(glyph / columns) * 8;
     return sheet.rgb[((startY + y) * sheet.width + startX + x) * 3] < 128;
   };
+}
+
+export function frontSpriteOffset({ width, height }) {
+  assert.ok(width === height && [40, 48, 56].includes(width),
+    'Unsupported front sprite size: ' + width + ' × ' + height);
+  // LoadMonFrontPic in home/pics.asm starts 5×5 and 6×6 sprites one tile in from the left.
+  return { left: width < 56 ? 8 : 0, top: 56 - height };
 }
 
 export function renderCanvas(root) {
@@ -2145,8 +2152,11 @@ export function renderCanvas(root) {
     const image = readPng(file);
     assert.ok(image.width <= size && image.height <= size, 'Sprite exceeds its tile: ' + file);
     fill(x, y, size, size, colors.white);
-    const left = x + Math.floor((size - image.width) / 2);
-    const top = y + size - image.height;
+    const offset = size === 56
+      ? frontSpriteOffset(image)
+      : { left: Math.floor((size - image.width) / 2), top: size - image.height };
+    const left = x + offset.left;
+    const top = y + offset.top;
     if (frameColor && (image.width < size || image.height < size)) {
       fill(left - 1, top - 1, image.width + 2, image.height + 2, frameColor);
     }
@@ -2185,7 +2195,7 @@ export function renderCanvas(root) {
   text('CREDITS', legendX + 16, legendY + 10, colors.accent);
   text('Original Gold, Silver and Crystal artwork by Game Freak.', legendX + 16, legendY + 24, colors.accent);
   text('Sprites by Rangi, ShadowOne333 and SourApple recovered from Polished Crystal.', legendX + 16, legendY + 36, colors.accent);
-  text('* Custom edit by PokefanMarcel.', legendX + 16, legendY + 48, colors.accent);
+  text('* Custom edit by PokéfanMarcel.', legendX + 16, legendY + 48, colors.accent);
   if (mons.some(mon => mon.back.credit === 'Unverified' || mon.front.credit === 'Unverified')) {
     text('Unverified marks an artist credit that is still pending.', legendX + 16, legendY + 60, colors.accent);
   }
@@ -2193,12 +2203,9 @@ export function renderCanvas(root) {
   return { width, height, rgb };
 }
 
-function main() {
-  const { values } = parseArgs({ options: { root: { type: 'string' }, output: { type: 'string' } } });
-  const root = values.root ? resolve(values.root) : resolve(dirname(fileURLToPath(import.meta.url)), '..');
-  const output = values.output ? resolve(values.output) : join(root, 'docs/crystal_mon_canvas.png');
-  const png = encodePng(renderCanvas(root));
-  const temporary = mkdtempSync(join(dirname(output), '.crystal-mons-'));
+export function writeCanvasPng(output, canvas) {
+  const png = encodePng(canvas);
+  const temporary = mkdtempSync(join(dirname(output), '.mon-canvas-'));
   const staged = join(temporary, 'canvas.png');
   try {
     writeFileSync(staged, png);
@@ -2211,6 +2218,13 @@ function main() {
     }
     rmdirSync(temporary);
   }
+}
+
+function main() {
+  const { values } = parseArgs({ options: { root: { type: 'string' }, output: { type: 'string' } } });
+  const root = values.root ? resolve(values.root) : resolve(dirname(fileURLToPath(import.meta.url)), '..');
+  const output = values.output ? resolve(values.output) : join(root, 'docs/crystal_mon_canvas.png');
+  writeCanvasPng(output, renderCanvas(root));
   console.log('Wrote ' + output);
 }
 
