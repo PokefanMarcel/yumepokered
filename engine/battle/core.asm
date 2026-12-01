@@ -845,22 +845,19 @@ EndLowHealthAlarm:
 	ld [wLowHealthAlarmDisabled], a ; prevent it from reactivating
 	ret
 
-AnyEnemyPokemonAliveCheck:
+AnyEnemyPokemonAliveCheck: ; marcelnote - optimized
 	ld a, [wEnemyPartyCount]
 	ld b, a
-	xor a
 	ld hl, wEnemyMon1HP
-	ld de, PARTYMON_STRUCT_LENGTH
+	ld de, PARTYMON_STRUCT_LENGTH - 1
 .nextPokemon
+	ld a, [hli]
 	or [hl]
-	inc hl
-	or [hl]
-	dec hl
+	ret nz
 	add hl, de
 	dec b
 	jr nz, .nextPokemon
-	and a
-	ret
+	ret ; Z flag set
 
 ; stores whether enemy ran in Z flag
 ReplaceFaintedEnemyMon:
