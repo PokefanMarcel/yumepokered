@@ -721,8 +721,7 @@ HandleEnemyMonFainted:
 	ld a, [hli]
 	or [hl] ; does battle mon have 0 HP?
 	jr nz, .skipReplacingBattleMon ; if not, skip replacing battle mon
-	call DoUseNextMonDialogue ; this call is useless in a trainer battle. it shouldn't be here
-	ret c
+	call PrepareToChooseNextMon
 	call ChooseNextMon
 .skipReplacingBattleMon
 	ld a, $1
@@ -960,7 +959,7 @@ HandlePlayerMonFainted:
 	ld hl, wEnemyMonHP
 	ld a, [hli]
 	or [hl] ; is enemy mon's HP 0?
-	jr nz, .doUseNextMonDialogue ; if not, jump
+	jr nz, .chooseNextMon
 ; the enemy mon has 0 HP
 	call FaintEnemyPokemon
 	ld a, [wIsInBattle]
@@ -968,8 +967,8 @@ HandlePlayerMonFainted:
 	ret z            ; if wild encounter, battle is over
 	call AnyEnemyPokemonAliveCheck
 	jp z, TrainerBattleVictory
-.doUseNextMonDialogue
-	call DoUseNextMonDialogue
+.chooseNextMon
+	call PrepareToChooseNextMon
 	ret c ; return if the player ran from battle
 	call ChooseNextMon
 	jp nz, MainInBattleLoop ; if the enemy mon has more than 0 HP, go back to battle loop
@@ -1030,31 +1029,19 @@ PlayerMonFaintedText:
 	text_far _PlayerMonFaintedText
 	text_end
 
-; asks if you want to use next mon
-; stores whether you ran in C flag
-DoUseNextMonDialogue:
-	call PrintEmptyString
-	call SaveScreenTilesToBuffer1
+; In wild battles, ask whether to use next mon.
+; Sets carry if the player ran.
+PrepareToChooseNextMon: ; marcelnote - renamed from DoUseNextMonDialogue and optimized
+	call PrintEmptyString         ; clear the dialogue box
+	call SaveScreenTilesToBuffer1 ; save battle screen for ChooseNextMon to restore
 	ld a, [wIsInBattle]
-	and a
-	dec a
+	and a ; clear carry
+	dec a ; WILD_BATTLE?
 	ret nz ; return if it's a trainer battle
 	ld hl, UseNextMonText
 	call PrintText
-.displayYesNoBox
-	hlcoord 13, 9
-	ld a, YES_NO_MENU
-	ld [wTextBoxID], a
-	call DisplayTextBoxID
-	ld a, [wMenuExitMethod]
-	cp CHOSE_SECOND_ITEM ; did the player choose NO?
-	jr z, .tryRunning ; if the player chose NO, try running
-	and a ; reset carry
-	ret
-.tryRunning
-	ld a, [wCurrentMenuItem]
-	and a
-	jr z, .displayYesNoBox ; xxx when does this happen?
+	call YesNoChoice ; marcelnote - moved YesNo box from hlcoord 13, 9
+	ret nc ; Yes opens the party menu. No or B tries to run.
 	ld hl, wPartyMon1Speed
 	ld de, wEnemyMonSpeed
 	jp TryRunningFromBattle
