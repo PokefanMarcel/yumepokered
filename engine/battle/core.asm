@@ -1037,7 +1037,10 @@ PrepareToChooseNextMon: ; marcelnote - renamed from DoUseNextMonDialogue and opt
 	ret nz ; return if it's a trainer battle
 	ld hl, UseNextMonText
 	call PrintText
-	call YesNoChoice ; marcelnote - moved YesNo box from hlcoord 13, 9
+	hlcoord 0, 7 ; marcelnote - was 13, 9, now same as switch prompt
+	ld a, YES_NO_MENU
+	ld [wTextBoxID], a
+	call DisplayTextBoxID
 	ret nc ; Yes opens the party menu. No or B tries to run.
 	ld hl, wPartyMon1Speed
 	ld de, wEnemyMonSpeed
