@@ -446,7 +446,7 @@ _PayPhoneDaisyPostgameAgathaText::
 	cont "the old tower."
 
 	para "I couldn't quite"
-	line "catch the details."
+	line "get the details."
 	cont "Maybe you should"
 	cont "go see."
 
