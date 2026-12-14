@@ -15,3 +15,6 @@ BoxNames:
 
 BoxNoText:
 	db "BOX No.@"
+
+;NowSavingString:    ; marcelnote - reduce saving time (Pokered tutorial)
+;	db "Now saving...@"

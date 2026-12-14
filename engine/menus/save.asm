@@ -35,24 +35,13 @@ LoadMainData:
 	ld [rBMODE], a
 	ASSERT BANK("Save Data") == BMODE_ADVANCED
 	ld [rRAMB], a
-; This vc_hook does not have to be in any particular location.
-; It is defined here because it refers to the same labels as the two lines below.
+; This vc_hook refers to sGameData and sGameDataEnd.
 	vc_hook Unknown_save_limit
-	ld hl, sGameData
-	ld bc, sGameDataEnd - sGameData
-	call CalcCheckSum
-	ld c, a
-	ld a, [sMainDataCheckSum]
-	cp c
+	call CheckMainDataChecksum
 	jr z, .checkSumMatched
 
-; If the computed checksum didn't match the saved on, try again.
-	ld hl, sGameData
-	ld bc, sGameDataEnd - sGameData
-	call CalcCheckSum
-	ld c, a
-	ld a, [sMainDataCheckSum]
-	cp c
+; Retry if the computed checksum did not match the saved checksum.
+	call CheckMainDataChecksum
 	jp nz, CheckSumFailed
 
 .checkSumMatched
@@ -89,12 +78,7 @@ LoadCurrentBoxData:
 	ld [rBMODE], a
 	ASSERT BANK("Save Data") == BMODE_ADVANCED
 	ld [rRAMB], a
-	ld hl, sGameData
-	ld bc, sGameDataEnd - sGameData
-	call CalcCheckSum
-	ld c, a
-	ld a, [sMainDataCheckSum]
-	cp c
+	call CheckMainDataChecksum
 	jr nz, CheckSumFailed
 	ld hl, sCurBoxData
 	ld de, wBoxDataStart
@@ -110,12 +94,7 @@ LoadPartyAndDexData:
 	ld [rBMODE], a
 	ASSERT BANK("Save Data") == BMODE_ADVANCED
 	ld [rRAMB], a
-	ld hl, sGameData
-	ld bc, sGameDataEnd - sGameData
-	call CalcCheckSum
-	ld c, a
-	ld a, [sMainDataCheckSum]
-	cp c
+	call CheckMainDataChecksum
 	jr nz, CheckSumFailed
 	ld hl, sPartyData
 	ld de, wPartyDataStart
@@ -167,10 +146,10 @@ SaveMenu:
 	lb bc, 4, 18
 	call ClearScreenArea
 	hlcoord 1, 14
-	;ld de, NowSavingString    ; marcelnote - reduce saving time (Pokered tutorial)
-	;call PlaceString
-	;ld c, 120
-	;call DelayFrames
+;	ld de, NowSavingString    ; marcelnote - reduce saving time (Pokered tutorial)
+;	call PlaceString
+;	ld c, 120
+;	call DelayFrames
 	ld hl, GameSavedText
 	call PrintText
 	ld a, SFX_SAVE
@@ -178,9 +157,6 @@ SaveMenu:
 	call WaitForSoundToFinish
 	ld c, 10                  ; marcelnote - adjusted down from 30
 	jp DelayFrames
-
-;NowSavingString:    ; marcelnote - reduce saving time (Pokered tutorial)
-;	db "Now saving...@"
 
 SaveTheGame_YesOrNo:
 	call PrintText
@@ -261,6 +237,13 @@ SaveCurrentBoxData:
 	ld [rRAMG], a
 	ret
 
+SaveGameData::
+	ld a, $2
+	ld [wSaveFileStatus], a
+	call SaveMainData
+	call SaveCurrentBoxData
+	; fallthrough
+
 SavePartyAndDexData:
 	ld a, RAMG_SRAM_ENABLE
 	ld [rRAMG], a
@@ -285,15 +268,18 @@ SavePartyAndDexData:
 	ld [rRAMG], a
 	ret
 
-SaveGameData::
-	ld a, $2
-	ld [wSaveFileStatus], a
-	call SaveMainData
-	call SaveCurrentBoxData
-	jr SavePartyAndDexData
+; Returns z if the checksum matches. The Save Data SRAM bank must be selected.
+CheckMainDataChecksum: ; marcelnote - new helper
+	ld hl, sGameData
+	ld bc, sGameDataEnd - sGameData
+	call CalcCheckSum
+	ld c, a
+	ld a, [sMainDataCheckSum]
+	cp c
+	ret
 
+; Check Sum (result[1 byte] is complemented)
 CalcCheckSum:
-;Check Sum (result[1 byte] is complemented)
 	ld d, 0
 .loop
 	ld a, [hli]
@@ -648,12 +634,7 @@ CheckPreviousSaveFile:
 	ld a, [sPlayerName]
 	and a
 	jr z, .next
-	ld hl, sGameData
-	ld bc, sGameDataEnd - sGameData
-	call CalcCheckSum
-	ld c, a
-	ld a, [sMainDataCheckSum]
-	cp c
+	call CheckMainDataChecksum
 	jr nz, .next ; return z set if save data is corrupted
 	ld hl, sMainData + (wPlayerID - wMainDataStart) ; player ID
 	ld a, [hli]
