@@ -11,7 +11,6 @@ ENDC
 
 
 ASSERT BorderPalettesData - BorderPalettes == $800
-DEF SGB_BORDER_CHAMPION_COLOR      EQU $4f3c ; RGB 28,25,19 ; inspired by AV Famicom color, replaces grey when champion
 
 BorderPalettesData: ; marcelnote - new 16-color SGB border palettes
 
@@ -69,6 +68,7 @@ ELIF DEF(_BLUE)
 	RGB 24,24,24 ; index 14: deep pink marker -> gray
 	RGB 02,06,19 ; index 15: deep purple marker -> dark blue
 ENDC
+ASSERT @ - BorderPalette1Data == 16 * 2
 
 ; PAL_SGB2 holds the Bulbasaur, Charmander and Squirtle sticker colors.
 BorderPalette2Data:
@@ -88,30 +88,12 @@ BorderPalette2Data:
 	RGB 13,24,28 ; index 13: Squirtle light blue
 	RGB 08,13,16 ; index 14: Squirtle dark blue
 	RGB 10,16,14 ; index 15: Bulbasaur shadow
+ASSERT @ - BorderPalette2Data == 16 * 2
 
-; PAL_SGB3 is unused for now.
-BorderPalette3Data:
-	RGB 00,00,00 ; index  0: unused
-	RGB 00,00,00 ; index  1: unused
-	RGB 00,00,00 ; index  2: unused
-	RGB 00,00,00 ; index  3: unused
-	RGB 00,00,00 ; index  4: unused
-	RGB 00,00,00 ; index  5: unused
-	RGB 00,00,00 ; index  6: unused
-	RGB 00,00,00 ; index  7: unused
-	RGB 00,00,00 ; index  8: unused
-	RGB 00,00,00 ; index  9: unused
-	RGB 00,00,00 ; index 10: unused
-	RGB 00,00,00 ; index 11: unused
-	RGB 00,00,00 ; index 12: unused
-	RGB 00,00,00 ; index 13: unused
-	RGB 00,00,00 ; index 14: unused
-	RGB 00,00,00 ; index 15: unused
-
-; PAL_SGB4 reduces the border pattern to gray, white, and the version highlight color.
+; PAL_SGB3 reduces the border pattern to gray, white, and the version highlight color.
 ; Dark blue, dark green, Yume pink, and dark red source colors map to gray.
 ; The source-art markers map to the version highlight color.
-BorderPalette4Data:
+BorderPalette3Data:
 IF DEF(_RED)
 	RGB 29,30,31 ; index  0: white
 	RGB 24,24,24 ; index  1: dark red -> gray
@@ -164,6 +146,9 @@ ELIF DEF(_BLUE)
 	RGB 14,19,27 ; index 14: deep pink marker -> light blue
 	RGB 14,19,27 ; index 15: deep purple marker -> light blue
 ENDC
+ASSERT @ - BorderPalette3Data == 16 * 2
+
+DEF SGB_BORDER_CHAMPION_COLOR EQU 28 | (25 << 5) | (19 << 10) ; RGB 28,25,19 ; inspired by AV Famicom color, replaces grey when champion
 
 
 ; Original 4-color border palettes for reference.
@@ -225,13 +210,6 @@ ENDC
 ;ENDC
 ;	ds 12 * 2 ; unused space for 12 more RGB colors
 
-; PAL_SGB4
-;	RGB 30,29,29 ; warm white
-;	RGB 28,25,04 ; yellow ocher
-;	RGB 27,17,19 ; dusty red
-;	RGB 15,15,15 ; mid gray
-;	ds 12 * 2 ; unused space for 12 more RGB colors
-
 
 ; Sticker tilemaps. Each entry is:
 ;   dw destination in the 32x32 border tilemap staged at vChars1
@@ -245,11 +223,10 @@ MACRO sgbbordercoord
 	dw vChars1 + (((\2) * TILEMAP_WIDTH + (\1)) * 2)
 ENDM
 
-; SGB border palettes occupy SNES BG palettes 4-7 in tile attributes.
+; SGB border palettes occupy SNES BG palettes 4-6 in tile attributes.
 DEF PAL_SGB1 EQU 4 << 2
 DEF PAL_SGB2 EQU 5 << 2
 DEF PAL_SGB3 EQU 6 << 2
-DEF PAL_SGB4 EQU 7 << 2
 
 ; Tilemap patch applied when EVENT_BEAT_MEW is set.
 SGBBorderMewStickerTilemapPatch:

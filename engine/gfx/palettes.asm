@@ -776,15 +776,15 @@ PatchSGBBorderChampionPalettes:
 	call .patchColor
 	ld hl, vChars1 + (BorderPalette2Data - BorderPalettes) + 5 * 2
 	call .patchColor
-	ld hl, vChars1 + (BorderPalette4Data - BorderPalettes) + 1 * 2
+	ld hl, vChars1 + (BorderPalette3Data - BorderPalettes) + 1 * 2
 	call .patchColor
-	ld hl, vChars1 + (BorderPalette4Data - BorderPalettes) + 3 * 2
+	ld hl, vChars1 + (BorderPalette3Data - BorderPalettes) + 3 * 2
 	call .patchColor
-	ld hl, vChars1 + (BorderPalette4Data - BorderPalettes) + 4 * 2
+	ld hl, vChars1 + (BorderPalette3Data - BorderPalettes) + 4 * 2
 	call .patchColor
-	ld hl, vChars1 + (BorderPalette4Data - BorderPalettes) + 5 * 2
+	ld hl, vChars1 + (BorderPalette3Data - BorderPalettes) + 5 * 2
 	call .patchColor
-	ld hl, vChars1 + (BorderPalette4Data - BorderPalettes) + 6 * 2
+	ld hl, vChars1 + (BorderPalette3Data - BorderPalettes) + 6 * 2
 .patchColor
 	ld [hli], a
 	ld [hl], d
