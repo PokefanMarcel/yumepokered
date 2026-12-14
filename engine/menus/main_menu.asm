@@ -129,7 +129,7 @@ MainMenu:
 
 VersionText:
 	db "<PKMN>Yume "
-	db "v1.4@"
+	db "v1.4.1@"
 
 InitOptions:
 	ld a, 1 << BIT_FAST_TEXT_DELAY
