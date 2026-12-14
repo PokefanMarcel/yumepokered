@@ -505,11 +505,12 @@ LoadSGB:
 	ld hl, MaskEnCancelPacket
 	jp SendSGBPacket
 
-; Cosmetic boot-time save probe for the SGB border. This intentionally does not
-; load or validate the full save: if SRAM is bad, the worst case is an incorrect
-; border appearance until the real save load runs later.
+; Read the boot-time border events if SRAM contains a player name terminator.
+; The main menu validates and loads the save.
 LoadSGBBorderEventsFromSave:
 	ResetEvents EVENT_BEAT_MEW, EVENT_GOT_STARTER, EVENT_BECAME_CHAMPION
+	callfar CheckForPlayerNameInSRAM
+	ret nc
 	ld a, RAMG_SRAM_ENABLE
 	ld [rRAMG], a
 	ld a, BMODE_ADVANCED
