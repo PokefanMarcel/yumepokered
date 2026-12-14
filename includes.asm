@@ -17,12 +17,15 @@ INCLUDE "macros/scripts/text.asm"
 IF DEF(_FRA)
 	INCLUDE "translation/fra/constants/charmap.fra.asm"
 	INCLUDE "translation/fra/constants/credits_constants.fra.asm"
+	INCLUDE "translation/fra/constants/player_constants.fra.asm"
 ELIF DEF(_ESP)
 	INCLUDE "translation/esp/constants/charmap.esp.asm"
 	INCLUDE "translation/esp/constants/credits_constants.esp.asm"
+	INCLUDE "translation/esp/constants/player_constants.esp.asm"
 ELSE
 	INCLUDE "constants/charmap.asm"
 	INCLUDE "constants/credits_constants.asm"
+	INCLUDE "constants/player_constants.asm"
 ENDC
 INCLUDE "constants/hardware.inc"
 INCLUDE "constants/oam_constants.asm"
@@ -41,7 +44,6 @@ INCLUDE "constants/item_constants.asm"
 INCLUDE "constants/pokemon_constants.asm"
 INCLUDE "constants/pokedex_constants.asm"
 INCLUDE "constants/pokemon_data_constants.asm"
-INCLUDE "constants/player_constants.asm"
 INCLUDE "constants/trainer_constants.asm"
 INCLUDE "constants/trainer_data_constants.asm"
 INCLUDE "constants/icon_constants.asm"

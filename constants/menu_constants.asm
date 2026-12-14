@@ -94,6 +94,9 @@ DEF FIRST_PARTY_MENU_TEXT_ID EQU const_value
 	const REVIVE_MSG           ; $F7
 	const RARE_CANDY_MSG       ; $F8
 
+; number of presets in each intro naming menu
+DEF NUM_PLAYER_NAMES EQU 3
+
 ; naming screen types
 	const_def
 	const NAME_PLAYER_SCREEN ; 0

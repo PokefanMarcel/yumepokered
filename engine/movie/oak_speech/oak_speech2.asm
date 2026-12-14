@@ -4,22 +4,18 @@ ChoosePlayerName:
 	ld a, [wStatusFlags4]
 	bit BIT_IS_GIRL, a
 	ld de, DefaultNamesPlayer
+	ld hl, DefaultNamesPlayerList
 	jr z, .gotNames
 	ld de, DefaultNamesPlayerF
+	ld hl, DefaultNamesPlayerFList
 .gotNames
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	push hl
 	call DisplayIntroNameTextBox
+	pop hl
 	ld a, [wCurrentMenuItem]
 	and a
 	jr z, .customName
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; marcelnote - add female player
-	ld hl, wStatusFlags4 ; use hl because a = [wCurrentMenuItem] is reused in GetDefaultName
-	bit BIT_IS_GIRL, [hl]
-	ld hl, DefaultNamesPlayerList
-	jr z, .gotList
-	ld hl, DefaultNamesPlayerListF
-.gotList
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	call GetDefaultName
 	ld de, wPlayerName
 	call OakSpeechSlidePicLeft
@@ -95,7 +91,7 @@ OakSpeechSlidePicLeft:
 	call DelayFrames
 	pop de
 	ld hl, wNameBuffer
-	ld bc, NAME_LENGTH
+	ld bc, PLAYER_NAME_LENGTH
 	call CopyData
 	call Delay3
 	hlcoord 12, 4
@@ -203,7 +199,7 @@ DisplayIntroNameTextBox:
 	inc a
 	ld [wTopMenuItemY], a
 	inc a
-	ld [wMaxMenuItem], a
+	ld [wMaxMenuItem], a     ; NUM_PLAYER_NAMES
 	jp HandleMenuInput
 
 .namestring
@@ -215,45 +211,39 @@ ELSE
 	db "NAME@"
 ENDC
 
-IF DEF(_FRA)
-	INCLUDE "translation/fra/data/text/player_names.fra.asm"
-ELIF DEF(_ESP)
-	INCLUDE "translation/esp/data/text/player_names.esp.asm"
-ELSE
-	INCLUDE "data/text/player_names.asm" ; marcelnote - investigate redundancy player_names and player_names_list
-ENDC
+INCLUDE "data/player/names.asm"
 
 GetDefaultName:
-; a = name index
-; hl = name list
+; a = menu row (1 = first preset)
+; hl = list of @-terminated names
+	ld c, PLAYER_NAME_LENGTH - 1
+	ld de, wNameBuffer
+	dec a ; number of presets to skip
+	jr z, .copyName
 	ld b, a
-	ld c, 0
-.loop
-	ld d, h
-	ld e, l
-.innerLoop
+.findName
 	ld a, [hli]
 	cp '@'
-	jr nz, .innerLoop
-	ld a, b
-	cp c
-	jr z, .foundName
-	inc c
-	jr .loop
-.foundName
+	jr nz, .findName
+	dec b
+	jr nz, .findName
+.copyName
+	ld a, [hli]
+	cp '@'
+	jr z, .padName
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .copyName
+.padName
 	ld h, d
 	ld l, e
-	ld de, wNameBuffer
-	ld bc, NAME_BUFFER_LENGTH
-	jp CopyData
+	ld b, 0
+	inc c ; include the terminator
+	ld a, '@'
+	jp FillMemory
 
-IF DEF(_FRA)
-	INCLUDE "translation/fra/data/text/player_names_list.fra.asm"
-ELIF DEF(_ESP)
-	INCLUDE "translation/esp/data/text/player_names_list.esp.asm"
-ELSE
-	INCLUDE "data/text/player_names_list.asm"
-ENDC
+INCLUDE "data/player/names_list.asm"
 
 LinkMenuEmptyText:
 	text_end
